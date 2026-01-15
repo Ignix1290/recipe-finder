@@ -95,6 +95,7 @@ li:hover {
   padding: 25px;
   border-radius: 15px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  scroll-margin-top: 400px;
 }
 
 .details-header {
@@ -152,4 +153,23 @@ li:hover {
   margin-top: 10px;
   text-align: center;
   font-weight: 500;
+}
+
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: white;
+  padding: 15px 0; 
+  border-bottom: 1px solid #eee;
+}
+
+.recipe-list {
+  max-height: 250px;
+  overflow-y: auto;  
+  background: white;
+  border-radius: 8px;
+  margin-top: 5px;
+  list-style: none;
+  padding: 0;
 }

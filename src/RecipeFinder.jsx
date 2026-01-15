@@ -1,4 +1,3 @@
-//console.log("TOP LEVEL TEST LOG — FILE LOADED");
 import React, { useEffect } from "react";
 import { useState } from "react";
 
@@ -44,8 +43,6 @@ function RecipeFinder(){
         return() => clearTimeout(timer);
     }, [query])
 
-
-
     function detailsFunction(id){
         let filteredRecipe = recipes.find(recipe => recipe.id === id);
         console.log(filteredRecipe);
@@ -54,50 +51,61 @@ function RecipeFinder(){
         return filteredRecipe;
     }
 
+    useEffect(()=>{
+        if(searchedRecipe){
+            const detailElement = document.querySelector(".recipe-details");
+            if(detailElement){
+                detailElement.scrollIntoView();
+            }
+        }
+    },[searchedRecipe])
+
     return (
     <>
         <div className="container">
-        <input 
-            className="search-input" // Added this
-            value={query} 
-            placeholder="Enter a recipe name" 
-            onChange={(e) => setQuery(e.target.value)} 
-        />
+        <div className="sticky-header">
+            <input 
+                className="search-input" 
+                value={query} 
+                placeholder="Enter a recipe name" 
+                onChange={(e) => setQuery(e.target.value)} 
+            />
 
-        {loading && <div className="loading-text">...Wait a sec, getting the food...</div>}
+            {loading && <div className="loading-text">...Wait a sec, getting the food...</div>}
 
-        <ul className="recipe-list"> {/* Added this */}
-            {recipes && recipes.map((recipe) => (
-            <li 
-                key={recipe.id} 
-                className="recipe-list-item" // Added this
-                onClick={() => detailsFunction(recipe.id)}
-            >
-                {recipe.name}
-            </li>
-            ))}
-            {recipes && recipes.length === 0 && !loading && (
-            <div className="no-results">No recipes found !!! try something else</div>
-            )}
-        </ul>
+            <ul className="recipe-list"> 
+                {recipes && recipes.map((recipe) => (
+                <li 
+                    key={recipe.id} 
+                    className="recipe-list-item" 
+                    onClick={() => detailsFunction(recipe.id)}
+                >
+                    {recipe.name}
+                </li>
+                ))}
+                {recipes && recipes.length === 0 && !loading && (
+                <div className="no-results">No recipes found !!! try something else</div>
+                )}
+            </ul>
+        </div>
 
         {searchedRecipe && (
             <div key={searchedRecipe.id} className="recipe-details">
-            <div className="details-header"> {/* Added for styling alignment */}
+            <div className="details-header"> 
                 <img src={searchedRecipe.image} alt={searchedRecipe.name} />
                 <h3>{searchedRecipe.name}</h3>
             </div>
 
-            <div className="details-content"> {/* Wrapped content for better control */}
+            <div className="details-content"> 
                 <h4>Ingredients :-</h4>
-                <ol className="ingredients-list"> {/* Added this */}
+                <ol className="ingredients-list"> 
                 {searchedRecipe.ingredients && searchedRecipe.ingredients.map((ing, index) => (
                     <li key={index}>{ing}</li>
                 ))}
                 </ol>
 
                 <h4>Instructions :-</h4>
-                <ol className="instructions-list"> {/* Added this */}
+                <ol className="instructions-list"> 
                 {searchedRecipe.instructions && searchedRecipe.instructions.map((step, index) => (
                     <li key={index}>{step}</li>
                 ))}
